@@ -35,7 +35,7 @@ def main():
 
             elif command == "GET" and len(parts) == 2:
                 value = db.get(parts[1])
-                print(value if value is not None else "(nil)")
+                print(value if value is not None else "")
 
             elif command == "DEL" and len(parts) == 2:
                 print(1 if db.delete(parts[1]) else 0)
@@ -71,7 +71,7 @@ def main():
 
             elif command == "RANGE" and len(parts) == 3:
                 for key, value in db.range(parts[1], parts[2]):
-                    print(f"{key} {value}")
+                    print(key)
 
             elif command == "FLUSHDB" and len(parts) == 1:
                 db.flushdb()
@@ -91,6 +91,10 @@ def main():
             elif command == "LPUSH" and len(parts) >= 3:
                 db.lpush(parts[1], parts[2:])
                 print("OK")
+
+            elif command == "LPOP" and len(parts) == 2:
+                value = db.lpop(parts[1])
+                print(value if value is not None else "")
 
             elif command == "RPUSH" and len(parts) >= 3:
                 db.rpush(parts[1], parts[2:])

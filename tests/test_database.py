@@ -56,7 +56,7 @@ class TestDatabase(unittest.TestCase):
     def test_commit(self):
         self.db.begin()
         self.db.set("fruit", "Apple")
-        self.assertIsNone(self.db.get("fruit"))
+        self.assertEqual(self.db.get("fruit"), "Apple")
         self.db.commit()
         self.assertEqual(self.db.get("fruit"), "Apple")
 

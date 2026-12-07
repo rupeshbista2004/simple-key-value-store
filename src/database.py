@@ -72,6 +72,11 @@ class Database:
             for value in values:
                 self.lists[position][1].insert(0, value)
 
+        elif command == "LPOP":
+            position = self._find_collection(self.lists, operation["key"])
+            if position != -1 and self.lists[position][1]:
+                self.lists[position][1].pop(0)
+
         elif command == "RPUSH":
             key = operation["key"]
             values = operation["values"]
@@ -96,6 +101,14 @@ class Database:
         self._execute(operation)
 
     def get(self, key):
+        if self.transaction is not None:
+            for operation in reversed(self.transaction):
+                if operation["type"] == "SET" and operation["key"] == key:
+                    return operation["value"]
+                if operation["type"] == "DEL" and operation["key"] == key:
+                    return None
+                if operation["type"] == "FLUSHDB":
+                    return None
         return self.index.get(key)
 
     def delete(self, key):
@@ -225,6 +238,14 @@ class Database:
     def lpush(self, key, values):
         operation = {"type": "LPUSH", "key": key, "values": values}
         self._execute(operation)
+
+    def lpop(self, key):
+        position = self._find_collection(self.lists, key)
+        if position == -1 or not self.lists[position][1]:
+            return None
+        value = self.lists[position][1][0]
+        self._execute({"type": "LPOP", "key": key})
+        return value
 
     def rpush(self, key, values):
         operation = {"type": "RPUSH", "key": key, "values": values}
