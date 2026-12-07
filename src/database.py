@@ -163,7 +163,7 @@ class Database:
         result = []
 
         for key in self.index.keys():
-            if start <= key <= end:
+            if start <= key and (not end or key <= end):
                 result.append((key, self.get(key)))
 
         return sorted(result)

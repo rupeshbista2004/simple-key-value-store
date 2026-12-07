@@ -1,3 +1,4 @@
+import shlex
 from database import Database
 
 
@@ -13,7 +14,7 @@ def main():
             if not user_input:
                 continue
 
-            parts = user_input.split()
+            parts = shlex.split(user_input)
             command = parts[0].upper()
 
             if command == "EXIT":
