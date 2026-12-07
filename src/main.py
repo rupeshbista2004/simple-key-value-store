@@ -72,6 +72,7 @@ def main():
             elif command == "RANGE" and len(parts) == 3:
                 for key, value in db.range(parts[1], parts[2]):
                     print(key)
+                print("END")
 
             elif command == "FLUSHDB" and len(parts) == 1:
                 db.flushdb()
